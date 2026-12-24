@@ -1,0 +1,233 @@
+<template>
+    <!-- text style -->
+    <div class="grid grid-cols-1 gap-2 mt-5 lg:grid-cols-none lg:auto-cols-auto lg:grid-flow-col">
+        <fieldset
+            v-for="group in styleGroups"
+            :key="group.label"
+            class="grid gap-2 p-2 border-2 rounded-xl"
+            :class="[group.borderClass, group.gridClass]"
+        >
+            <legend class="px-1 text-[13px] font-bold">{{ group.label }}</legend>
+
+            <Button
+                v-for="style in group.styles"
+                :key="style.key"
+                :title="style.title"
+                :class="group.buttonClass"
+                @click="applyStyle(style.key)"
+            >
+                {{ style.label }}
+            </Button>
+        </fieldset>
+    </div>
+    <!-- / -->
+
+    <!-- writing inputs -->
+    <div class="grid grid-cols-1 gap-1 md:gap-6 mt-4 md:grid-cols-2">
+        <section class="min-w-0">
+            <h2 class="text-lg mb-3 font-bold text-base-content">Write your text</h2>
+
+            <textarea
+                id="input-text"
+                ref="inputRef"
+                v-model="inputText"
+                rows="12"
+                placeholder="Type your text here then choose a style."
+                autofocus
+                class="focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:shadow-inner w-full block bg-base-200 focus:border-violet-500 border-base-content/50 border rounded-xl px-3 py-2.5 resize-y"
+                @select="storeSelection"
+                @keyup="storeSelection"
+                @mouseup="storeSelection"
+                @input="handleInput"
+            />
+
+            <div class="text-xs text-right mt-1 font-semibold text-base-content/50">{{ inputText.length }} chars</div>
+        </section>
+
+        <section class="min-w-0">
+            <h2 class="text-lg font-bold text-base-content mb-3">Formatted result</h2>
+
+            <textarea
+                id="formatted-result"
+                :value="resultText"
+                rows="12"
+                readonly
+                placeholder="Your formatted text will appear here."
+                class="focus:outline-none focus:ring-2 focus:ring-emerald-500/30 w-full block bg-base-300 border-slate-500 border rounded-xl px-3 py-2.5 resize-y"
+            />
+        </section>
+    </div>
+    <!-- / -->
+
+    <!-- action buttons -->
+    <div class="space-y-4">
+        <div class="grid grid-cols-3 gap-2 mt-4">
+            <button type="button" @click="copyText()" :disabled="!inputText.length" class="btn btn-success md:text-base" :class="{'text-white' : isCopiedTimeout}">
+                <template v-if="!inputText.length">Write something...</template>
+                <template v-else-if="!isCopiedTimeout && inputText.length">Copy result</template>
+                <template v-else>Copied!<i class="fas fa-check"/></template>
+            </button>
+
+            <button type="button" @click="resetAll" class="btn btn-warning md:text-base">
+                Reset all
+            </button>
+
+            <button type="button" @click="deleteText" class="btn btn-error md:text-base">
+                Delete text
+            </button>
+        </div>
+
+        <div v-if="isCopied" class="text-center">
+            <p class="mb-2">
+                Saved you some time?<br>
+                Support this free tool on Ko-fi ☕
+            </p>
+
+            <a href='https://ko-fi.com/I5B42D1HYA' target='_blank' class="btn btn-secondary btn-xs">
+                <img src='https://storage.ko-fi.com/cdn/logomarkLogo.png' border='0' alt='Buy Me a Coffee logo' class="h-3" />
+                Buy me a coffee
+            </a>
+        </div>
+    </div>
+    <!-- / -->
+</template>
+
+<script setup>
+import { computed, ref } from 'vue';
+import { onBeforeRouteUpdate } from 'vue-router';
+import Button from './Button.vue';
+import unicodeMaps from '../unicodeMaps.json';
+import { getPageByPath } from '../content/pages.js';
+import { styleGroups } from '../content/styles.js';
+
+const inputRef = ref(null);
+const inputText = ref('Write a social post, then choose a Unicode style.');
+const isCopiedTimeout = ref(false);
+const isCopied = ref(false);
+const selection = ref({ start: 0, end: 0 });
+const formatRanges = ref([]);
+
+const reverseMap = Object.values(unicodeMaps).reduce((map, unicodeMap) => {
+    Object.entries(unicodeMap).forEach(([plainLetter, codePoint]) => {
+        map[codePoint.toLowerCase()] = plainLetter;
+    });
+
+    return map;
+}, {});
+
+const normalizeText = (text = '') => Array.from(text).map((character) => {
+    const codePoint = character.codePointAt(0).toString(16);
+    return reverseMap[codePoint] ?? character;
+}).join('');
+
+const transformText = (text = '', styleKey = null) => {
+    const unicodeMap = unicodeMaps[styleKey];
+    const plainText = normalizeText(text);
+
+    if (!unicodeMap) return plainText;
+
+    return Array.from(plainText).map((character) => {
+        const codePoint = unicodeMap[character];
+        return codePoint ? String.fromCodePoint(parseInt(codePoint, 16)) : character;
+    }).join('');
+};
+
+const resultText = computed(() => {
+    const sourceText = inputText.value;
+    let cursor = 0;
+    let output = '';
+
+    const orderedRanges = [...formatRanges.value].sort((a, b) => a.start - b.start);
+
+    orderedRanges.forEach((range) => {
+        output += sourceText.slice(cursor, range.start);
+        output += transformText(sourceText.slice(range.start, range.end), range.styleKey);
+        cursor = range.end;
+    });
+
+    output += sourceText.slice(cursor);
+    return output;
+});
+
+onBeforeRouteUpdate((to) => {
+    inputText.value = getPageByPath(to.path).defaultText;
+    formatRanges.value = [];
+    selection.value = { start: 0, end: 0 };
+});
+
+const storeSelection = () => {
+    const textarea = inputRef.value;
+    if (!textarea) return;
+
+    selection.value = {
+        start: textarea.selectionStart,
+        end: textarea.selectionEnd,
+    };
+};
+
+const handleInput = () => {
+    const normalizedValue = normalizeText(inputText.value);
+
+    if (inputText.value !== normalizedValue) {
+        inputText.value = normalizedValue;
+    }
+
+    formatRanges.value = [];
+    storeSelection();
+};
+
+const getSelectedRange = () => {
+    const textLength = inputText.value.length;
+    const { start, end } = selection.value;
+
+    if (start !== end) return { start, end };
+
+    return { start: 0, end: textLength };
+};
+
+const applyStyle = (styleKey) => {
+    const { start, end } = getSelectedRange();
+
+    if (start === end) return;
+
+    formatRanges.value = formatRanges.value.flatMap((range) => {
+        if (range.end <= start || range.start >= end) return [range];
+
+        const remainingRanges = [];
+
+        if (range.start < start) {
+            remainingRanges.push({ ...range, end: start });
+        }
+
+        if (range.end > end) {
+            remainingRanges.push({ ...range, start: end });
+        }
+
+        return remainingRanges;
+    });
+
+    formatRanges.value.push({ start, end, styleKey });
+};
+
+const resetAll = () => {
+    formatRanges.value = [];
+    inputText.value = normalizeText(inputText.value);
+};
+
+const copyText = async () => {
+    if (!resultText.value) return;
+
+    await navigator.clipboard.writeText(resultText.value);
+    isCopiedTimeout.value = true;
+    isCopied.value = true;
+
+    setTimeout(() => {
+        isCopiedTimeout.value = false;
+    }, 2000);
+};
+
+const deleteText = () => {
+    formatRanges.value = [];
+    inputText.value = '';
+};
+</script>

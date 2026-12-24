@@ -1,4 +1,5 @@
-import { getPageByKey, siteUrl } from './content/pages';
+import { getPageByKey, siteUrl } from './content/pages.js';
+import commonFAQ from './content/faq.js';
 
 const getCanonicalUrl = (page) => `${siteUrl}${page.path === '/' ? '' : page.path}`;
 
@@ -20,7 +21,7 @@ export const createJsonLd = (page) => [
     {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: page.faq.map((item) => ({
+        mainEntity: commonFAQ.map((item) => ({
             '@type': 'Question',
             name: item.question,
             acceptedAnswer: {
