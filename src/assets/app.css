@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "theme.css";
+@import 'animations.css';
 
 #app {
     @apply w-full max-w-4xl p-4 mx-auto md:p-8;

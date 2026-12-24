@@ -77,17 +77,21 @@
             </button>
         </div>
 
-        <div v-if="isCopied" class="text-center">
-            <p class="mb-2">
-                Saved you some time?<br>
-                Support this free tool on Ko-fi ☕
-            </p>
-
-            <a href='https://ko-fi.com/I5B42D1HYA' target='_blank' class="btn btn-secondary btn-xs">
-                <img src='https://storage.ko-fi.com/cdn/logomarkLogo.png' border='0' alt='Buy Me a Coffee logo' class="h-3" />
-                Buy me a coffee
-            </a>
-        </div>
+        <Transition name="fade">
+            <div v-show="isCopied" class="text-center">
+                <div class="inline-block px-6 py-3 border-2 border-secondary rounded-lg">
+                    <p class="mb-2">
+                        Saved you some time?<br>
+                        Support this free tool on Ko-fi ☕
+                    </p>
+        
+                    <a href='https://ko-fi.com/I5B42D1HYA' target='_blank' class="btn btn-secondary btn-xs">
+                        <img src='https://storage.ko-fi.com/cdn/logomarkLogo.png' border='0' alt='Buy Me a Coffee logo' class="h-3" />
+                        Buy me a coffee
+                    </a>
+                </div>
+            </div>
+        </Transition>
     </div>
     <!-- / -->
 </template>
