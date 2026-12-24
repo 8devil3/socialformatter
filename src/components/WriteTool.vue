@@ -34,7 +34,7 @@
                 rows="12"
                 placeholder="Type your text here then choose a style."
                 autofocus
-                class="focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:shadow-inner w-full block bg-base-200 focus:border-violet-500 border-base-content/50 border rounded-xl px-3 py-2.5 resize-y"
+                class="focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:shadow-inner w-full block bg-base-200 focus:border-violet-500 border-base-content/50 border rounded-lg px-3 py-2.5 resize-y"
                 @select="storeSelection"
                 @keyup="storeSelection"
                 @mouseup="storeSelection"
@@ -53,7 +53,7 @@
                 rows="12"
                 readonly
                 placeholder="Your formatted text will appear here."
-                class="focus:outline-none focus:ring-2 focus:ring-emerald-500/30 w-full block bg-base-300 border-slate-500 border rounded-xl px-3 py-2.5 resize-y"
+                class="focus:outline-none focus:ring-2 focus:ring-emerald-500/30 w-full block bg-base-300 border-slate-500 border rounded-lg px-3 py-2.5 resize-y"
             />
         </section>
     </div>

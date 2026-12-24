@@ -6,7 +6,7 @@
             <details
                 v-for="faq in commonFAQ"
                 :key="faq.question"
-                class="p-4 border rounded-lg bg-base-200/70 border-base-300"
+                class="collapse p-4 border rounded-lg bg-base-200/70 border-base-300"
             >
                 <summary class="flex items-center justify-between gap-8 font-bold cursor-pointer text-base-content">
                     <div>{{ faq.question }}</div>
