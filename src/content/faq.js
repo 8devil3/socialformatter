@@ -12,7 +12,7 @@ const commonFAQ = [
         answer: 'Use it sparingly. Screen readers and search systems may treat decorative Unicode characters differently from normal text, so keep critical content readable.',
     },
     {
-        question: 'Can I preview how my formatted post will look on LinkedIn, X, or Instagram before publishing?',
+        question: 'Can I preview how my formatted post will look before publishing?',
         answer: 'Yes. SocialFormatter includes built-in live feed previews for X (Twitter), LinkedIn, Instagram, Facebook, TikTok, YouTube, Threads, and Discord so you can check spacing, line breaks, and readability before posting.',
     },
     {
