@@ -17,4 +17,8 @@ export const routes = pages.map((page) => ({
 export const createAppRouter = (isServer = false) => createRouter({
     history: isServer ? createMemoryHistory(import.meta.env.BASE_URL) : createWebHistory(import.meta.env.BASE_URL),
     routes,
+    scrollBehavior(to, from, savedPosition) {
+        // always scroll to top
+        return { top: 0 }
+    },
 });
