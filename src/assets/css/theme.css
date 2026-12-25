@@ -12,6 +12,7 @@
     --font-roboto: 'Roboto', 'sans-serif';
     --font-segoeui: 'Segoe UI', 'sans-serif';
     --font-twitter: 'twitterchirp', 'sans-serif';
+    --font-tiktok: 'TikTok Sans', 'sans-serif';
 }
 
 @plugin "daisyui" {

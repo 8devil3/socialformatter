@@ -5,7 +5,7 @@
         <!-- / -->
 
         <!-- write inputs -->
-        <WriteTool />
+        <WritingTool />
         <!-- / -->
 
         <!-- example -->
@@ -30,7 +30,7 @@
 
 <script setup>
 import Intro from '@/components/Intro.vue';
-import WriteTool from '@/components/WriteTool.vue';
+import WritingTool from '@/components/WritingTool.vue';
 import Examples from '@/components/Examples.vue';
 import Description from '@/components/Description.vue';
 import FAQ from '@/components/FAQ.vue';

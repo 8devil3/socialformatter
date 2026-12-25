@@ -2,18 +2,21 @@
     <div class="flex gap-2 bg-white dark:bg-black py-3 px-4 font-twitter">
         <Avatar class="mt-1" />
 
-        <div class="grow flex flex-col gap-0.5">
-            <div class="flex items-center justify-between gap-4">
-                <div>
-                    <span class="font-bold">
+        <div class="grow flex flex-col gap-0.5 overflow-hidden">
+            <div class="flex items-center justify-between gap-4 overflow-hidden">
+                <div class="flex overflow-hidden whitespace-nowrap">
+                    <div class="font-bold">
                         User Name
-                    </span>
-                    <span class="text-slate-400 ml-1">
-                        @UserName&nbsp;&nbsp;·&nbsp;&nbsp;31 Jan
-                    </span>
+                    </div>
+                    <div class="text-slate-400 ml-1 truncate">
+                        @UserName&nbsp;&nbsp;·&nbsp;
+                    </div>
+                    <div class="text-slate-400 whitespace-nowrap">
+                        {{ dayjs().format('DD MMM') }}
+                    </div>
                 </div>
-                
-                <i class="fas fa-ellipsis text-xs text-slate-400" />
+
+                <i class="fas fa-ellipsis text-xs text-slate-400 shrink-0" />
             </div>
 
             <textarea
@@ -48,6 +51,7 @@
 </template>
 
 <script setup>
+import dayjs from 'dayjs';
 import Avatar from './Avatar.vue';
 
 const props = defineProps({

@@ -10,6 +10,7 @@
     },
     "dependencies": {
         "@tailwindcss/vite": "^4.3.0",
+        "dayjs": "^1.11.23",
         "tailwindcss": "^4.2.2",
         "vue": "^3.5",
         "vue-router": "^5"

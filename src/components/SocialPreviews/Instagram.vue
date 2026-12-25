@@ -3,8 +3,8 @@
         <div class="flex gap-4 p-4">
             <Avatar sizeClass="size-8" />
 
-            <div class="text-sm">
-                <span class="font-bold">UserName</span>
+            <div class="text-sm overflow-hidden">
+                <div class="font-bold truncate">UserName</div>
                 <textarea
                     id="instagram-result"
                     :value="props.resultText"

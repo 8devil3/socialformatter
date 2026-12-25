@@ -23,7 +23,7 @@
     <!-- / -->
 
     <!-- writing inputs -->
-    <div class="grid grid-cols-1 gap-1 md:gap-6 mt-4 md:grid-cols-2">
+    <div class="grid grid-cols-1 gap-3 md:gap-6 mt-4 md:grid-cols-2">
         <section class="min-w-0">
             <h2 class="text-lg mb-3 font-bold text-base-content h-7.5">Write your text</h2>
 
@@ -34,7 +34,7 @@
                 rows="12"
                 placeholder="Type your text here then choose a style."
                 autofocus
-                class="focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:shadow-inner w-full block bg-base-200 focus:border-violet-500 border-base-content/50 border rounded-lg px-3 py-2.5 resize-y"
+                class="focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:shadow-inner w-full block bg-base-200 focus:border-violet-500 border-base-content/50 border rounded-lg px-3 py-2.5 resize-y min-h-80"
                 @select="storeSelection"
                 @keyup="storeSelection"
                 @mouseup="storeSelection"
@@ -47,24 +47,30 @@
         <section class="min-w-0">
             <div class="flex items-center gap-2 mb-3">
                 <h2 class="text-lg font-bold text-base-content">Previews:</h2>
-                <div class="flex items-center text-lg overflow-x-auto">
-                    <button
-                        v-for="tab in tabs"
-                        type="button"
-                        :title="tab.title"
-                        @click="currentActiveTab = tab.key"
-                        class="border-b-2 mx-2"
-                        :class="currentActiveTab === tab.key ? 'border-b-primary' : 'border-b-transparent text-base-content/50'"
-                    >
-                        <i v-if="tab.iconLabel" class="" :class="tab.label" />
-                        <template v-else>{{ tab.label }}</template>
-                    </button>
+                <div class="flex flex-1 items-center justify-between overflow-x-auto">
+                    <div class="flex items-center text-lg">
+                        <button
+                            v-for="tab in tabs"
+                            type="button"
+                            :title="tab.title"
+                            @click="currentTab = tab.key"
+                            class="border-b-2 mx-2"
+                            :class="currentTab === tab.key ? 'border-b-primary' : 'border-b-transparent text-base-content/50'"
+                        >
+                            <i v-if="tab.iconLabel" :class="tab.label" />
+                            <template v-else>{{ tab.label }}</template>
+                        </button>
+                    </div>
+
+                    <!-- <button type="button" @click="" title="Settings" class="border-b-2 border-b-transparent text-base-content/50 hover:text-base-content transition-colors ml-2">
+                        <i class="fas fa-gear" />
+                    </button> -->
                 </div>
             </div>
 
             <div>
                 <textarea
-                    v-show="currentActiveTab === 'text'"
+                    v-if="currentTab === 'text'"
                     id="formatted-result"
                     :value="resultText"
                     rows="12"
@@ -72,11 +78,14 @@
                     placeholder="Your formatted text will appear here."
                     class="focus:outline-none focus:ring-2 focus:ring-emerald-500/30 w-full block bg-base-300 border-slate-500 border rounded-lg px-3 py-2.5 resize-y"
                 />
-                <Facebook v-show="currentActiveTab === 'facebook'" :resultText="resultText" />
-                <Twitter v-show="currentActiveTab === 'twitter'" :resultText="resultText" />
-                <Instagram v-show="currentActiveTab === 'instagram'" :resultText="resultText" />
-                <Linkedin v-show="currentActiveTab === 'linkedin'" :resultText="resultText" />
-                <YouTube v-show="currentActiveTab === 'youtube'" :resultText="resultText" />
+                <Facebook v-if="currentTab === 'facebook'" :resultText="resultText" />
+                <Twitter v-if="currentTab === 'twitter'" :resultText="resultText" />
+                <Instagram v-if="currentTab === 'instagram'" :resultText="resultText" />
+                <Linkedin v-if="currentTab === 'linkedin'" :resultText="resultText" />
+                <YouTube v-if="currentTab === 'youtube'" :resultText="resultText" />
+                <Threads v-if="currentTab === 'threads'" :resultText="resultText" />
+                <Discord v-if="currentTab === 'discord'" :resultText="resultText" />
+                <TikTok v-if="currentTab === 'tiktok'" :resultText="resultText" />
             </div>
         </section>
     </div>
@@ -120,17 +129,28 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
-import { onBeforeRouteUpdate } from 'vue-router';
-import Button from './Button.vue';
-import unicodeMaps from '../unicodeMaps.json';
+import { computed, ref, watch } from 'vue';
+import { useRoute, onBeforeRouteUpdate } from 'vue-router';
 import { getPageByPath } from '../content/pages.js';
 import { styleGroups } from '../content/styles.js';
+import unicodeMaps from '../unicodeMaps.json';
+import Button from './Button.vue';
 import Twitter from './SocialPreviews/Twitter.vue';
 import Facebook from './SocialPreviews/Facebook.vue';
 import Instagram from './SocialPreviews/Instagram.vue';
 import Linkedin from './SocialPreviews/Linkedin.vue';
 import YouTube from './SocialPreviews/YouTube.vue';
+import Threads from './SocialPreviews/Threads.vue';
+import Discord from './SocialPreviews/Discord.vue';
+import TikTok from './SocialPreviews/TikTok.vue';
+
+const route = useRoute();
+const page = computed(() => getPageByPath(route.path));
+const currentTab = ref(page.value?.tab ?? 'text');
+
+watch(page, (newPage) => {
+    currentTab.value = newPage?.tab ?? 'text';
+});
 
 const inputRef = ref(null);
 const inputText = ref('Write a social post, then choose a Unicode style.');
@@ -138,7 +158,6 @@ const isCopiedTimeout = ref(false);
 const isCopied = ref(false);
 const selection = ref({ start: 0, end: 0 });
 const formatRanges = ref([]);
-const currentActiveTab = ref('text');
 
 const tabs = [
     {

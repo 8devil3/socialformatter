@@ -3,6 +3,7 @@ export const siteUrl = 'https://socialformatter.com';
 export const pages = [
     {
         key: 'home',
+        tab: 'text',
         path: '/',
         title: 'SocialFormatter - Free Unicode Text Formatter for Social Media',
         description: 'Free Unicode text formatter for social media. Create bold, italic, serif, gothic, script, and monospace text for LinkedIn, Facebook, Instagram, X, TikTok, and more.',
@@ -23,6 +24,7 @@ export const pages = [
     },
     {
         key: 'bold',
+        tab: 'text',
         path: '/bold-text-generator',
         title: 'Bold Text Generator - Copy Unicode Bold Text',
         description: 'Create Unicode bold text for social media posts, bios, captions, and headlines. Type plain text, convert it to bold, and copy the result.',
@@ -44,6 +46,7 @@ export const pages = [
     },
     {
         key: 'italic',
+        tab: 'text',
         path: '/italic-text-generator',
         title: 'Italic Text Generator - Copy Unicode Italic Text',
         description: 'Create Unicode italic text for captions, comments, bios, and social posts. Convert plain text to italic and copy it anywhere.',
@@ -65,6 +68,7 @@ export const pages = [
     },
     {
         key: 'linkedin',
+        tab: 'linkedin',
         path: '/linkedin-text-formatter',
         title: 'LinkedIn Text Formatter - Bold and Italic LinkedIn Posts',
         description: 'Format LinkedIn posts with Unicode bold, italic, and monospace text. Create clearer hooks, sections, bullets, and calls to action.',
@@ -85,6 +89,7 @@ export const pages = [
     },
     {
         key: 'instagram',
+        tab: 'instagram',
         path: '/instagram-caption-formatter',
         title: 'Instagram Caption Formatter - Unicode Fonts for Captions and Bios',
         description: 'Format Instagram captions and bios with Unicode bold, script, gothic, italic, and monospace text. Copy styled text for posts and profiles.',
@@ -105,6 +110,7 @@ export const pages = [
     },
     {
         key: 'facebook',
+        tab: 'facebook',
         path: '/facebook-post-formatter',
         title: 'Facebook Post Formatter - Bold and Styled Unicode Text',
         description: 'Format Facebook posts, group updates, and page captions with Unicode bold, italic, script, gothic, and monospace text.',
@@ -125,6 +131,7 @@ export const pages = [
     },
     {
         key: 'unicode-font',
+        tab: 'text',
         path: '/unicode-font-generator',
         title: 'Unicode Font Generator - Copy Fancy Text Styles',
         description: 'Generate fancy Unicode text styles including bold, italic, serif, script, gothic, and monospace. Copy styled text for social media.',
@@ -145,6 +152,7 @@ export const pages = [
     },
     {
         key: 'twitter',
+        tab: 'twitter',
         path: '/x-twitter-text-formatter',
         title: 'X (Twitter) Text Formatter - Bold and Italic Tweet Generator',
         description: 'Format X (Twitter) posts and bios with Unicode bold, italic, and monospace text. Highlight key takeaways in tweets without needing X Premium.',
@@ -165,6 +173,7 @@ export const pages = [
     },
     {
         key: 'youtube',
+        tab: 'youtube',
         path: '/youtube-description-formatter',
         title: 'YouTube Description Formatter - Bold Titles and Chapters',
         description: 'Format YouTube video descriptions and pinned comments with Unicode bold and italic text. Make timestamps, links, and section headers stand out.',
@@ -185,6 +194,7 @@ export const pages = [
     },
     {
         key: 'tiktok',
+        tab: 'tiktok',
         path: '/tiktok-bio-font-generator',
         title: 'TikTok Bio Font Generator - Copy Aesthetic Unicode Fonts',
         description: 'Create stylish Unicode fonts for your TikTok bio, display name, and video captions. Copy bold, script, gothic, and serif text in one click.',
@@ -205,6 +215,7 @@ export const pages = [
     },
     {
         key: 'threads',
+        tab: 'threads',
         path: '/threads-text-formatter',
         title: 'Threads Text Formatter - Bold and Italic Posts for Threads',
         description: 'Format Meta Threads posts and replies with Unicode bold, italic, and monospace text. Copy styled text for clearer hooks and threads.',
@@ -225,6 +236,7 @@ export const pages = [
     },
     {
         key: 'discord',
+        tab: 'discord',
         path: '/discord-text-formatter',
         title: 'Discord Text Formatter - Stylish Unicode Fonts for Bios and Channels',
         description: 'Generate Unicode fonts for Discord server channel names, roles, nicknames, and user bios. Copy gothic, script, bold, and monospace text.',
@@ -245,6 +257,7 @@ export const pages = [
     },
     {
         key: 'cursive',
+        tab: 'text',
         path: '/cursive-font-generator',
         title: 'Cursive & Script Font Generator - Copy Unicode Cursive Text',
         description: 'Convert plain text into Unicode cursive and script fonts for Instagram bios, captions, quotes, and aesthetic social profiles.',

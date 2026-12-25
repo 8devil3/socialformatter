@@ -1,12 +1,15 @@
 <template>
-    <div class="p-3 rounded-lg bg-white dark:bg-base-100 font-segoeui">
-        <div>
-            <div class="flex gap-2">
+    <div class="p-3 rounded-lg bg-white dark:bg-base-100 font-segoeui overflow-hidden">
+        <div class="overflow-hidden">
+            <div class="flex gap-2 overflow-hidden">
                 <Avatar sizeClass="size-12" />
                 
                 <div class="overflow-hidden">
-                    <div>
-                        <span class="font-bold">User Name <i class="fa-brands fa-linkedin"/></span>&nbsp;&nbsp;·&nbsp;&nbsp;<span class="text-[#5AA7FF] font-bold">Follow</span>
+                    <div class="flex overflow-hidden">
+                        <div class="truncate font-bold">User Name</div>
+                        <div class="shrink-0">
+                            <i class="fa-brands fa-linkedin"/>&nbsp;&nbsp;·&nbsp;&nbsp;<span class="text-[#5AA7FF] font-bold">Follow</span>
+                        </div>
                     </div>
                     <div class="text-slate-400 text-xs truncate">
                         3w · Founder of SocialFormatter | Tough guy in workdays, sweet guy in weekends
