@@ -1,6 +1,6 @@
 <template>
     <!-- text style -->
-    <div class="grid grid-cols-1 gap-2 mt-5 lg:grid-cols-none lg:auto-cols-auto lg:grid-flow-col">
+    <div class="grid grid-cols-1 gap-2 mt-5 md:grid-cols-none md:auto-cols-auto md:grid-flow-col">
         <fieldset
             v-for="group in styleGroups"
             :key="group.label"
@@ -25,7 +25,7 @@
     <!-- writing inputs -->
     <div class="grid grid-cols-1 gap-1 md:gap-6 mt-4 md:grid-cols-2">
         <section class="min-w-0">
-            <h2 class="text-lg mb-3 font-bold text-base-content">Write your text</h2>
+            <h2 class="text-lg mb-3 font-bold text-base-content h-7.5">Write your text</h2>
 
             <textarea
                 id="input-text"
@@ -45,16 +45,37 @@
         </section>
 
         <section class="min-w-0">
-            <h2 class="text-lg font-bold text-base-content mb-3">Formatted result</h2>
+            <div class="flex items-center gap-2 mb-3">
+                <h2 class="text-lg font-bold text-base-content">Previews:</h2>
+                <div class="flex items-center text-lg overflow-x-auto">
+                    <button
+                        v-for="tab in tabs"
+                        type="button"
+                        :title="tab.title"
+                        @click="currentActiveTab = tab.key"
+                        class="border-b-2 mx-2"
+                        :class="currentActiveTab === tab.key ? 'border-b-primary' : 'border-b-transparent text-base-content/50'"
+                    >
+                        <i v-if="tab.iconLabel" class="" :class="tab.label" />
+                        <template v-else>{{ tab.label }}</template>
+                    </button>
+                </div>
+            </div>
 
-            <textarea
-                id="formatted-result"
-                :value="resultText"
-                rows="12"
-                readonly
-                placeholder="Your formatted text will appear here."
-                class="focus:outline-none focus:ring-2 focus:ring-emerald-500/30 w-full block bg-base-300 border-slate-500 border rounded-lg px-3 py-2.5 resize-y"
-            />
+            <div>
+                <textarea
+                    v-show="currentActiveTab === 'text'"
+                    id="formatted-result"
+                    :value="resultText"
+                    rows="12"
+                    readonly
+                    placeholder="Your formatted text will appear here."
+                    class="focus:outline-none focus:ring-2 focus:ring-emerald-500/30 w-full block bg-base-300 border-slate-500 border rounded-lg px-3 py-2.5 resize-y"
+                />
+                <Facebook v-show="currentActiveTab === 'facebook'" :resultText="resultText" />
+                <Twitter v-show="currentActiveTab === 'twitter'" :resultText="resultText" />
+                <Instagram v-show="currentActiveTab === 'instagram'" :resultText="resultText" />
+            </div>
         </section>
     </div>
     <!-- / -->
@@ -103,6 +124,9 @@ import Button from './Button.vue';
 import unicodeMaps from '../unicodeMaps.json';
 import { getPageByPath } from '../content/pages.js';
 import { styleGroups } from '../content/styles.js';
+import Twitter from './SocialPreviews/Twitter.vue';
+import Facebook from './SocialPreviews/Facebook.vue';
+import Instagram from './SocialPreviews/Instagram.vue';
 
 const inputRef = ref(null);
 const inputText = ref('Write a social post, then choose a Unicode style.');
@@ -110,6 +134,73 @@ const isCopiedTimeout = ref(false);
 const isCopied = ref(false);
 const selection = ref({ start: 0, end: 0 });
 const formatRanges = ref([]);
+const currentActiveTab = ref('text');
+
+const tabs = [
+    {
+        key: 'text',
+        title: 'Text preview',
+        label: 'text',
+        iconLabel: false,
+        active: true
+    },
+    {
+        key: 'twitter',
+        title: 'Twitter preview',
+        label: 'fa-brands fa-x-twitter',
+        iconLabel: true,
+        active: false
+    },
+    {
+        key: 'facebook',
+        title: 'Facebook preview',
+        label: 'fa-brands fa-facebook',
+        iconLabel: true,
+        active: false
+    },
+    {
+        key: 'instagram',
+        title: 'Instagram preview',
+        label: 'fa-brands fa-instagram',
+        iconLabel: true,
+        active: false
+    },
+    {
+        key: 'linkedin',
+        title: 'Linkedin preview',
+        label: 'fa-brands fa-linkedin',
+        iconLabel: true,
+        active: false
+    },
+    {
+        key: 'youtube',
+        title: 'YouTube preview',
+        label: 'fa-brands fa-youtube',
+        iconLabel: true,
+        active: false
+    },
+    {
+        key: 'threads',
+        title: 'Threads preview',
+        label: 'fa-brands fa-threads',
+        iconLabel: true,
+        active: false
+    },
+    {
+        key: 'discord',
+        title: 'Discord preview',
+        label: 'fa-brands fa-discord',
+        iconLabel: true,
+        active: false
+    },
+    {
+        key: 'tiktok',
+        title: 'TikTok preview',
+        label: 'fa-brands fa-tiktok',
+        iconLabel: true,
+        active: false
+    },
+];
 
 const reverseMap = Object.values(unicodeMaps).reduce((map, unicodeMap) => {
     Object.entries(unicodeMap).forEach(([plainLetter, codePoint]) => {
