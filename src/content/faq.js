@@ -17,7 +17,7 @@ const commonFAQ = [
     },
     {
         question: 'Can I customize the profile name and avatar in the post preview?',
-        answer: 'Yes. You can enter your own display name, username, and profile avatar directly in the preview panel. Your custom profile details are saved locally in your browser (localStorage) without creating an account or uploading data to a server.',
+        answer: 'Yes. You can enter your own display name/username, and profile avatar in the settings panel, clicking/tapping on the gear icon in the preview bar. Your custom profile details are saved locally in your browser (localStorage) without creating an account or uploading data to a server.',
     },
 ];
 
