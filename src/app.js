@@ -1,9 +1,10 @@
 import { createApp, createSSRApp } from 'vue';
-import App from './App.vue';
 import { createAppRouter } from './router';
 import { applyMeta } from './seo';
+import App from './App.vue';
+import './assets/app.css';
 
-export const createSocialFormatterApp = (isServer = false) => {
+const createSocialFormatterApp = (isServer = false) => {
     const hasPrerenderedHtml = !isServer && Boolean(document.getElementById('app')?.children.length);
     const app = isServer || hasPrerenderedHtml ? createSSRApp(App) : createApp(App);
     const router = createAppRouter(isServer);
@@ -18,3 +19,9 @@ export const createSocialFormatterApp = (isServer = false) => {
 
     return { app, router };
 };
+
+const { app, router } = createSocialFormatterApp(false);
+
+await router.isReady();
+
+app.mount('#app');
