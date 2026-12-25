@@ -92,7 +92,7 @@
     <!-- / -->
 
     <!-- action buttons -->
-    <div class="space-y-4">
+    <div class="space-y-8">
         <div class="grid grid-cols-3 gap-2 mt-4">
             <button type="button" @click="copyText()" :disabled="!inputText.length" class="btn btn-success md:text-base" :class="{'text-white' : isCopiedTimeout}">
                 <template v-if="!inputText.length">Write something...</template>
@@ -109,6 +109,7 @@
             </button>
         </div>
 
+        <!-- tip -->
         <Transition name="fade">
             <div v-show="isCopied" class="text-center">
                 <div class="inline-block px-6 py-3 border-2 border-secondary rounded-lg">
@@ -124,6 +125,7 @@
                 </div>
             </div>
         </Transition>
+        <!-- / -->
     </div>
     <!-- / -->
 </template>
