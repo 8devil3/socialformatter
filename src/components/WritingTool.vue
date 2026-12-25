@@ -24,6 +24,7 @@
 
     <!-- writing inputs -->
     <div class="grid grid-cols-1 gap-3 md:gap-6 mt-4 md:grid-cols-2">
+        <!-- input -->
         <section class="min-w-0">
             <h2 class="text-lg mb-3 font-bold text-base-content h-7.5">Write your text</h2>
 
@@ -43,10 +44,14 @@
 
             <div class="text-xs text-right mt-1 font-semibold text-base-content/50">{{ inputText.length }} chars</div>
         </section>
+        <!-- / -->
 
+        <!-- anteprime -->
         <section class="min-w-0">
             <div class="flex items-center gap-2 mb-3">
                 <h2 class="text-lg font-bold text-base-content">Previews:</h2>
+
+                <!-- pulsanti anteprime -->
                 <div class="flex flex-1 items-center justify-between overflow-x-auto">
                     <div class="flex items-center text-lg">
                         <button
@@ -62,12 +67,14 @@
                         </button>
                     </div>
 
-                    <!-- <button type="button" @click="" title="Settings" class="border-b-2 border-b-transparent text-base-content/50 hover:text-base-content transition-colors ml-2">
+                    <button type="button" @click="" title="Settings" class="border-b-2 border-b-transparent text-base-content hover:text-primary transition-colors ml-2">
                         <i class="fas fa-gear" />
-                    </button> -->
+                    </button>
                 </div>
+                <!-- / -->
             </div>
 
+            <!-- anteprime -->
             <div>
                 <textarea
                     v-if="currentTab === 'text'"
@@ -87,7 +94,9 @@
                 <Discord v-if="currentTab === 'discord'" :resultText="resultText" />
                 <TikTok v-if="currentTab === 'tiktok'" :resultText="resultText" />
             </div>
+            <!-- / -->
         </section>
+        <!-- / -->
     </div>
     <!-- / -->
 
