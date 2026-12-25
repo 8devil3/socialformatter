@@ -20,8 +20,8 @@ export const createSocialFormatterApp = (isServer = false) => {
     return { app, router };
 };
 
-const { app, router } = createSocialFormatterApp(false);
-
-await router.isReady();
-
-app.mount('#app');
+if (typeof document !== 'undefined') {
+    const { app, router } = createSocialFormatterApp(false);
+    await router.isReady();
+    app.mount('#app');
+}
