@@ -20,6 +20,7 @@ export const pages = [
             'SocialFormatter helps creators, marketers, founders, recruiters, and community managers style social media posts without Markdown, HTML, or platform-specific formatting tools. Write your caption, select the part you want to emphasize, choose a Unicode style, then copy the formatted result into your post.',
             'Use it as a bold text generator, italic text generator, script text converter, gothic font generator, monospace text formatter, or quick social media text editor for LinkedIn posts, Facebook updates, Instagram captions, X posts, TikTok bios, YouTube descriptions, and profile text.',
             'The generated characters are Unicode symbols, so they usually survive copy and paste across apps. They are useful for visual emphasis, but they are not a replacement for semantic formatting: keep important content readable, avoid overusing decorative styles, and test the final post on the platform where you plan to publish it.',
+            'Before publishing, switch to the Live Preview tabs to see how your formatted post will look inside realistic feed mockups for X (Twitter), LinkedIn, Instagram, Facebook, TikTok, YouTube, Threads, and Discord. You can also set a custom display name, username, and avatar—saved privately in your browser—to test posts under your real profile.',
         ],
     },
     {
@@ -85,6 +86,7 @@ export const pages = [
         body: [
             'LinkedIn does not offer rich text formatting for regular posts, so Unicode characters are a practical way to highlight hooks, headings, and key phrases.',
             'The best LinkedIn formatting is restrained: one bold hook, a few clear section labels, and normal readable body text.',
+            'Use the built-in LinkedIn feed preview with your own profile name and avatar to check how your bold hook and line breaks look before posting.',
         ],
     },
     {
@@ -106,6 +108,7 @@ export const pages = [
         body: [
             'Instagram captions and bios can benefit from short styled phrases, especially for product drops, creator profiles, and recurring content formats.',
             'Decorative Unicode text is best used as an accent. Full captions in script or gothic styles are harder to read and can reduce engagement.',
+            'Preview your styled caption inside an Instagram post mockup—complete with your custom username and profile picture—to make sure your opening line stands out.',
         ],
     },
     {
@@ -127,6 +130,7 @@ export const pages = [
         body: [
             'Facebook posts often need quick visual hierarchy: an announcement label, a date, a location, or a call to action.',
             'Unicode formatting can make those parts stand out, especially in groups and page updates where Markdown is not available.',
+            'Test your formatted update in the live Facebook feed preview using your own name and avatar to verify readability before publishing.',
         ],
     },
     {
@@ -169,6 +173,7 @@ export const pages = [
         body: [
             'Standard X accounts do not have native bold or italic buttons in the post composer. Unicode characters let you emphasize opening lines, list headers, and bio keywords across both web and mobile.',
             'Because tweets are short and fast to scroll, keep Unicode formatting minimal: highlight the first line of a thread or a single key phrase so the rest remains effortless to read.',
+            'Switch to the X preview tab and customize your display name, @handle, and avatar to see exactly how your styled tweet appears in the timeline.',
         ],
     },
     {
@@ -190,6 +195,7 @@ export const pages = [
         body: [
             'YouTube descriptions only support basic native formatting for single words, which often breaks when organizing multi-word headers or links. Unicode bold text creates clear visual dividers between video chapters, gear lists, and social links.',
             'Avoid styling words you want YouTube search to index, such as main video keywords. Reserve Unicode styles for structural labels like Timestamps, Resources, or Pinned Notes.',
+            'Check how your bold section headers look inside the live YouTube preview before pasting them into your video description or pinned comment.',
         ],
     },
     {
@@ -211,6 +217,7 @@ export const pages = [
         body: [
             'TikTok bios have a strict 80-character limit, so every word counts. Using bold or script Unicode characters for a short tagline or schedule makes your profile easier to scan at a glance.',
             'Test your styled bio on both iOS and Android if possible, and keep important usernames or business contact details in standard characters.',
+            'Use the live TikTok preview with your custom handle and avatar to see how your styled bio or caption looks on screen.',
         ],
     },
     {
@@ -232,6 +239,7 @@ export const pages = [
         body: [
             'Threads is built around short-form text conversations, yet it lacks built-in bold or italic controls. Unicode styling helps separate your opening hook from the body of a 500-character post.',
             'Stick to clean sans-serif bold or italic styles for Threads so your posts blend naturally with the native app typography.',
+            'Preview your formatted post inside a realistic Threads feed card with your custom username and avatar before publishing.',
         ],
     },
     {
@@ -253,6 +261,7 @@ export const pages = [
         body: [
             'While Discord messages support Markdown, areas like channel names, category headers, role names, and profile display names do not. Unicode characters let server admins give their sidebar a distinct visual structure.',
             'Keep channel names readable and avoid overly ornate symbols on channels that members frequently mention or search for.',
+            'Test your styled text in the live Discord preview with your custom display name and avatar to see how it looks before updating your server or profile.',
         ],
     },
     {

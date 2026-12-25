@@ -11,6 +11,14 @@ const commonFAQ = [
         question: 'Is Unicode styling good for accessibility?',
         answer: 'Use it sparingly. Screen readers and search systems may treat decorative Unicode characters differently from normal text, so keep critical content readable.',
     },
+    {
+        question: 'Can I preview how my formatted post will look on LinkedIn, X, or Instagram before publishing?',
+        answer: 'Yes. SocialFormatter includes built-in live feed previews for X (Twitter), LinkedIn, Instagram, Facebook, TikTok, YouTube, Threads, and Discord so you can check spacing, line breaks, and readability before posting.',
+    },
+    {
+        question: 'Can I customize the profile name and avatar in the post preview?',
+        answer: 'Yes. You can enter your own display name, username, and profile avatar directly in the preview panel. Your custom profile details are saved locally in your browser (localStorage) without creating an account or uploading data to a server.',
+    },
 ];
 
 export default commonFAQ;
