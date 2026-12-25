@@ -3,10 +3,10 @@
         <div class="overflow-hidden">
             <div class="flex gap-2 overflow-hidden">
                 <Avatar sizeClass="size-12" />
-                
+
                 <div class="overflow-hidden">
-                    <div class="flex overflow-hidden">
-                        <div class="truncate font-bold">User Name</div>
+                    <div class="flex gap-1 overflow-hidden">
+                        <div class="truncate font-bold">{{ username }}</div>
                         <div class="shrink-0">
                             <i class="fa-brands fa-linkedin"/>&nbsp;&nbsp;·&nbsp;&nbsp;<span class="text-[#5AA7FF] font-bold">Follow</span>
                         </div>
@@ -53,6 +53,7 @@
 </template>
 
 <script setup>
+import { username } from '@/content/store.js.js';
 import Avatar from './Avatar.vue';
 
 const props = defineProps({

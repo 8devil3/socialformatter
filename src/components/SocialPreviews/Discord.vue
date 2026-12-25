@@ -4,7 +4,7 @@
 
         <div>
             <div>
-                <span class="font-bold truncate">User Name</span>
+                <span class="font-bold truncate">{{ username }}</span>
                 <span class="text-xs text-gray-400 ml-2">{{ dayjs().format('DD/MM/YYYY HH:mm') }}</span>
             </div>
 
@@ -20,6 +20,7 @@
 </template>
 
 <script setup>
+import { username } from '../../content/store.js';
 import Avatar from './Avatar.vue';
 import dayjs from 'dayjs';
 

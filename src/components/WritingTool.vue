@@ -23,9 +23,9 @@
     <!-- / -->
 
     <!-- writing inputs -->
-    <div class="grid grid-cols-1 gap-3 md:gap-6 mt-4 md:grid-cols-2">
+    <div class="grid grid-cols-1 gap-3 lg:gap-6 mt-4 lg:grid-cols-5">
         <!-- input -->
-        <section class="min-w-0">
+        <section class="min-w-0 lg:col-span-2">
             <h2 class="text-lg mb-3 font-bold text-base-content h-7.5">Write your text</h2>
 
             <textarea
@@ -47,9 +47,21 @@
         <!-- / -->
 
         <!-- anteprime -->
-        <section class="min-w-0">
-            <div class="flex items-center gap-2 mb-3">
-                <h2 class="text-lg font-bold text-base-content">Previews:</h2>
+        <section class="min-w-0 lg:col-span-3">
+            <div class="sm:flex sm:items-center sm:gap-2 mb-3">
+                <div class="flex justify-between">
+                    <h2 class="text-lg font-bold text-base-content h-7.5">
+                        Previews
+
+                        <div class="tooltip" data-tip="Click/tap the gear icon on the right to set custom username and avatar.">
+                            <i class="fas fa-circle-info text-blue-500 dark:text-warning" />
+                        </div>
+                    </h2>
+
+                    <button type="button" @click="modal.modal1.showModal()" title="Settings" class="sm:hidden border-b-2 border-b-transparent text-base-content dark:text-warning hover:text-warning/80 transition-colors ml-2">
+                        <i class="fas fa-gear" />
+                    </button>
+                </div>
 
                 <!-- pulsanti anteprime -->
                 <div class="flex flex-1 items-center justify-between overflow-x-auto">
@@ -67,7 +79,7 @@
                         </button>
                     </div>
 
-                    <button type="button" @click="" title="Settings" class="border-b-2 border-b-transparent text-base-content hover:text-primary transition-colors ml-2">
+                    <button type="button" @click="modal.modal1.showModal()" title="Settings" class="border-b-2 border-b-transparent text-base-content hover:text-base-content/80 dark:text-warning dark:hover:text-warning/80 transition-colors ml-2 hidden sm:inline-block">
                         <i class="fas fa-gear" />
                     </button>
                 </div>
@@ -80,10 +92,9 @@
                     v-if="currentTab === 'text'"
                     id="formatted-result"
                     :value="resultText"
-                    rows="12"
                     readonly
                     placeholder="Your formatted text will appear here."
-                    class="focus:outline-none focus:ring-2 focus:ring-emerald-500/30 w-full block bg-base-300 border-slate-500 border rounded-lg px-3 py-2.5 resize-y"
+                    class="focus:outline-none focus:ring-2 focus:ring-emerald-500/30 w-full min-h-80 block bg-base-300 border-slate-500 border rounded-lg px-3 py-2.5 resize-y"
                 />
                 <Facebook v-if="currentTab === 'facebook'" :resultText="resultText" />
                 <Twitter v-if="currentTab === 'twitter'" :resultText="resultText" />
@@ -137,6 +148,8 @@
         <!-- / -->
     </div>
     <!-- / -->
+
+    <ModalUserData ref="modal" />
 </template>
 
 <script setup>
@@ -154,6 +167,7 @@ import YouTube from './SocialPreviews/YouTube.vue';
 import Threads from './SocialPreviews/Threads.vue';
 import Discord from './SocialPreviews/Discord.vue';
 import TikTok from './SocialPreviews/TikTok.vue';
+import ModalUserData from './ModalUserData.vue';
 
 const route = useRoute();
 const page = computed(() => getPageByPath(route.path));
@@ -162,6 +176,8 @@ const currentTab = ref(page.value?.tab ?? 'text');
 watch(page, (newPage) => {
     currentTab.value = newPage?.tab ?? 'text';
 });
+
+const modal = ref(null);
 
 const inputRef = ref(null);
 const inputText = ref('Write a social post, then choose a Unicode style.');

@@ -6,7 +6,7 @@
                 
                 <div class="overflow-hidden">
                     <div class="truncate">
-                        <span class="font-bold">User Name</span>&nbsp;&nbsp;·&nbsp;&nbsp;<span class="text-[#5AA7FF] font-bold">Follow</span>
+                        <span class="font-bold">{{ username }}</span>&nbsp;&nbsp;·&nbsp;&nbsp;<span class="text-[#5AA7FF] font-bold">Follow</span>
                     </div>
                     <div class="text-slate-400 text-xs truncate">
                         3 w · <i class="fas fa-earth-americas" />
@@ -62,6 +62,7 @@
 </template>
 
 <script setup>
+import { username } from '../../content/store.js';
 import Avatar from './Avatar.vue';
 
 const props = defineProps({

@@ -6,10 +6,10 @@
             <div class="flex items-center justify-between gap-4 overflow-hidden">
                 <div class="flex overflow-hidden whitespace-nowrap">
                     <div class="font-bold">
-                        User Name
+                        {{ username }}
                     </div>
                     <div class="text-slate-400 ml-1 truncate">
-                        @UserName&nbsp;&nbsp;·&nbsp;
+                        @{{ username.replace(' ', '') }}&nbsp;&nbsp;·&nbsp;
                     </div>
                     <div class="text-slate-400 whitespace-nowrap">
                         {{ dayjs().format('DD MMM') }}
@@ -51,6 +51,7 @@
 </template>
 
 <script setup>
+import { username } from '../../content/store.js';
 import dayjs from 'dayjs';
 import Avatar from './Avatar.vue';
 

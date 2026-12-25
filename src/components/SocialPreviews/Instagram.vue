@@ -4,7 +4,7 @@
             <Avatar sizeClass="size-8" />
 
             <div class="text-sm overflow-hidden">
-                <div class="font-bold truncate">UserName</div>
+                <div class="font-bold truncate">{{ username }}</div>
                 <textarea
                     id="instagram-result"
                     :value="props.resultText"
@@ -29,6 +29,7 @@
 </template>
 
 <script setup>
+import { username } from '@/content/store.js.js';
 import Avatar from './Avatar.vue';
 
 const props = defineProps({

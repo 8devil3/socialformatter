@@ -4,7 +4,7 @@
             <Avatar />
             <div class="overflow-hidden">
                 <div class="font-bold truncate">
-                    Channel Name <i class="fas fa-circle-check text-[10px] text-neutral-500" />
+                    {{ username }} <i class="fas fa-circle-check text-[10px] text-neutral-500" />
                 </div>
                 <div class="text-xs text-neutral-500">
                     510K subscribers
@@ -31,6 +31,7 @@
 </template>
 
 <script setup>
+import { username } from '../../content/store.js';
 import Avatar from './Avatar.vue';
 
 const props = defineProps({

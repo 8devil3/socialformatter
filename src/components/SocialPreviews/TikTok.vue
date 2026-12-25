@@ -6,7 +6,7 @@
 
         <div class="shrink-0 text-white">
             <div class="font-semibold flex gap-2">
-                @username
+                @{{ username }}
                 <span class="relative size-3 mt-1.5">
                     <i class="fas fa-certificate absolute top-1/2 left-1/2 -translate-1/2 text-sky-500 text-[12px]" />
                     <i class="fas fa-check absolute top-1/2 left-1/2 -translate-1/2 text-white z-10 text-[5px]" />
@@ -30,6 +30,8 @@
 </template>
 
 <script setup>
+import { username } from '@/content/store.js';
+
 const props = defineProps({
     resultText: String,
 });
