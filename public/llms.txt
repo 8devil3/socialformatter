@@ -1,0 +1,26 @@
+# SocialFormatter
+
+> Free, fast, ad-free Unicode text formatter and live social media post preview tool. Convert plain text into Unicode bold, italic, serif, script, gothic, and monospace styles and preview how posts look across major social feeds before publishing.
+
+SocialFormatter works entirely in the browser with no sign-up required. Users can style text for platforms that lack native Markdown support and test readability inside realistic feed mockups with a customizable profile name, handle, and avatar saved locally in the browser.
+
+## Key Features
+- **Unicode Text Styling**: Bold, italic, bold italic, sans-serif, serif, script/cursive, gothic/fraktur, and monospace characters ready to copy and paste.
+- **Live Social Media Feed Previews**: Instant visual previews simulating real feeds for X (Twitter), LinkedIn, Instagram, Facebook, TikTok, YouTube, Threads, and Discord.
+- **Custom Profile Mockups**: Users can customize their display name, username/handle, and profile avatar (stored locally in `localStorage`) to preview posts under their own brand identity.
+- **Privacy-First & Free**: No account required, no intrusive pop-ups, fast dark-mode interface.
+
+## Main Pages & Tools
+- [SocialFormatter Home](https://socialformatter.com): Main Unicode text editor and multi-platform live post previewer.
+- [LinkedIn Text Formatter](https://socialformatter.com): Format LinkedIn posts with bold and italic Unicode text plus live LinkedIn feed preview.
+- [X (Twitter) Text Formatter](https://socialformatter.com): Style tweets and thread hooks with Unicode characters and live X post preview.
+- [Instagram Caption Formatter](https://socialformatter.com): Create styled captions and bios with live Instagram post preview.
+- [Facebook Post Formatter](https://socialformatter.com): Format Facebook updates and group posts with live feed preview.
+- [YouTube Description Formatter](https://socialformatter.com): Create bold section headers and timestamps for YouTube descriptions with live preview.
+- [TikTok Bio Font Generator](https://socialformatter.com): Generate aesthetic Unicode fonts for TikTok bios and captions with live preview.
+- [Threads Text Formatter](https://socialformatter.com): Style Meta Threads posts and replies with live Threads feed preview.
+- [Discord Text Formatter](https://socialformatter.com): Generate Unicode fonts for Discord channels, roles, and bios with live preview.
+- [Bold Text Generator](https://socialformatter.com): Copy-and-paste Unicode bold text generator.
+- [Italic Text Generator](https://socialformatter.com): Copy-and-paste Unicode italic text generator.
+- [Unicode Font Generator](https://socialformatter.com): Compare multiple Unicode font styles side by side.
+- [Cursive Font Generator](https://socialformatter.com): Convert plain text into Unicode script and cursive characters.
