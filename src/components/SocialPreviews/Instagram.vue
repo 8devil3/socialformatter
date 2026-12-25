@@ -1,5 +1,5 @@
 <template>
-    <div class="bg-white dark:bg-base-100">
+    <div class="bg-white dark:bg-base-100 font-segoeui">
         <div class="flex gap-4 p-4">
             <Avatar sizeClass="size-8" />
 

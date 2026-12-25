@@ -2,7 +2,7 @@ import { createApp, createSSRApp } from 'vue';
 import { createAppRouter } from './router';
 import { applyMeta } from './seo';
 import App from './App.vue';
-import './assets/app.css';
+import './assets/css/app.css';
 
 const createSocialFormatterApp = (isServer = false) => {
     const hasPrerenderedHtml = !isServer && Boolean(document.getElementById('app')?.children.length);

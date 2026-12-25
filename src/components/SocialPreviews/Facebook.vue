@@ -1,14 +1,14 @@
 <template>
-    <div class="p-3 rounded-lg bg-white dark:bg-base-100">
+    <div class="p-3 rounded-lg bg-white dark:bg-base-100 font-segoeui">
         <div>
             <div class="flex items-center gap-2">
                 <Avatar />
                 
-                <div>
+                <div class="overflow-hidden">
                     <div>
                         <span class="font-bold">User Name</span>&nbsp;&nbsp;·&nbsp;&nbsp;<span class="text-[#5AA7FF] font-bold">Follow</span>
                     </div>
-                    <div class="text-slate-400 text-xs">
+                    <div class="text-slate-400 text-xs truncate">
                         3 w · <i class="fas fa-earth-americas" />
                     </div>
                 </div>

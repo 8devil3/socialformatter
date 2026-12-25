@@ -1,5 +1,5 @@
 <template>
-    <div class="flex gap-2 bg-white dark:bg-black py-3 px-4">
+    <div class="flex gap-2 bg-white dark:bg-black py-3 px-4 font-twitter">
         <Avatar class="mt-1" />
 
         <div class="grow flex flex-col gap-0.5">

@@ -1,0 +1,19 @@
+@plugin "daisyui";
+
+@font-face {
+    font-family: 'twitterchirp';
+    src: url('../fonts/chirp-regular-web.woff') format('woff');
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: 'Lato', 'sans-serif';
+    --font-serif: 'DM Serif Display', 'serif';
+    --font-roboto: 'Roboto', 'sans-serif';
+    --font-segoeui: 'Segoe UI', 'sans-serif';
+    --font-twitter: 'twitterchirp', 'sans-serif';
+}
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, cupcake;
+}

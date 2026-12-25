@@ -75,6 +75,8 @@
                 <Facebook v-show="currentActiveTab === 'facebook'" :resultText="resultText" />
                 <Twitter v-show="currentActiveTab === 'twitter'" :resultText="resultText" />
                 <Instagram v-show="currentActiveTab === 'instagram'" :resultText="resultText" />
+                <Linkedin v-show="currentActiveTab === 'linkedin'" :resultText="resultText" />
+                <YouTube v-show="currentActiveTab === 'youtube'" :resultText="resultText" />
             </div>
         </section>
     </div>
@@ -127,6 +129,8 @@ import { styleGroups } from '../content/styles.js';
 import Twitter from './SocialPreviews/Twitter.vue';
 import Facebook from './SocialPreviews/Facebook.vue';
 import Instagram from './SocialPreviews/Instagram.vue';
+import Linkedin from './SocialPreviews/Linkedin.vue';
+import YouTube from './SocialPreviews/YouTube.vue';
 
 const inputRef = ref(null);
 const inputText = ref('Write a social post, then choose a Unicode style.');
