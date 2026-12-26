@@ -2,7 +2,7 @@
     <section class="mt-14">
         <h2 class="mb-5 text-2xl font-extrabold text-base-content">More text tools</h2>
 
-        <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
             <RouterLink
                 v-for="item in relatedPages"
                 :key="item.path"
