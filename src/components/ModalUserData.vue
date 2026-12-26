@@ -18,8 +18,8 @@
 
                     <fieldset class="fieldset">
                         <legend class="fieldset-legend">Avatar</legend>
-                        <input type="file" @change="setAvatar" ref="inputAvatar" class="file-input file-input-primary" />
-                        <label class="label">You can edit the avatar to customize the preview.<br>Choose a square image (1:1 aspect ratio).</label>
+                        <input type="file" @change="setAvatar" ref="inputAvatar" accept="image/*" class="file-input file-input-primary" />
+                        <label class="label">You can edit the avatar to customize the preview.<br>Choose a square image (1:1 aspect ratio), max 4MB.</label>
                     </fieldset>
 
                     <div class="pt-4 space-y-3">
