@@ -104,6 +104,8 @@
                 <Threads v-if="currentTab === 'threads'" :resultText="resultText" />
                 <Discord v-if="currentTab === 'discord'" :resultText="resultText" />
                 <TikTok v-if="currentTab === 'tiktok'" :resultText="resultText" />
+
+                <AffiliateLink :currentTab="currentTab" />
             </div>
             <!-- / -->
         </section>
@@ -168,6 +170,7 @@ import Threads from './SocialPreviews/Threads.vue';
 import Discord from './SocialPreviews/Discord.vue';
 import TikTok from './SocialPreviews/TikTok.vue';
 import ModalUserData from './ModalUserData.vue';
+import AffiliateLink from './AffiliateLink.vue';
 
 const route = useRoute();
 const page = computed(() => getPageByPath(route.path));

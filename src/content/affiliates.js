@@ -1,40 +1,42 @@
-export const affiliates = {
+const affiliates = {
     twitter: {
-        text: 'Writing a thread or scheduling tweets?',
+        label: 'Writing a thread or scheduling tweets?',
         cta: 'Try Typefully',
-        url: 'https://typefully.com',
+        href: 'https://typefully.com/?via=socialformatter',
     },
     linkedin: {
-        text: 'Schedule with Typefully',
-        url: 'Want to schedule this LinkedIn post for peak reach?',
-        cta: 'https://typefully.com',
+        label: 'Want to schedule this LinkedIn post for peak reach?',
+        cta: 'Schedule with Typefully',
+        href: 'https://typefully.com/?via=socialformatter',
     },
     threads: {
-        text: 'Cross-post and schedule to Threads automatically:',
+        label: 'Cross-post and schedule to Threads automatically:',
         cta: 'Try Typefully',
-        url: 'https://typefully.com',
+        href: 'https://typefully.com/?via=socialformatter',
     },
     instagram: {
-        text: 'Ready to schedule your Instagram post or Reel?',
+        label: 'Ready to schedule your Instagram post or Reel?',
         cta: 'Plan it on Metricool',
-        url: 'https://metricool.com',
+        href: 'https://i.mtr.cool/socialformatter',
     },
     facebook: {
-        text: 'Manage and schedule Facebook page posts in one place:',
+        label: 'Manage and schedule Facebook page posts in one place:',
         cta: 'Try Metricool',
-        url: 'https://metricool.com',
+        href: 'https://i.mtr.cool/socialformatter',
     },
     tiktok: {
-        text: 'Schedule TikTok videos and track analytics:',
+        label: 'Schedule TikTok videos and track analytics:',
         cta: 'Try Metricool',
-        url: 'https://metricool.com',
+        href: 'https://i.mtr.cool/socialformatter',
     },
     youtube: {
-        text: 'Plan YouTube uploads and track channel growth:',
+        label: 'Plan YouTube uploads and track channel growth:',
         cta: 'Try Metricool',
-        url: 'https://metricool.com',
+        href: 'https://i.mtr.cool/socialformatter',
     },
     // Per 'text' e 'discord' non mostriamo nulla per mantenere la UI pulita
     text: null,
     discord: null,
 };
+
+export default affiliates;

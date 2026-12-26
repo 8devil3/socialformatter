@@ -1,6 +1,6 @@
 <template>
-    <div class="flex flex-col justify-between p-3 rounded-lg bg-linear-120 from-[#2C2647] to-[#100E18] min-h-80 font-tiktok">
-        <div class="py-16 flex items-center justify-center">
+    <div class="flex flex-col justify-between p-3 rounded-lg bg-linear-120 from-[#2C2647] to-[#100E18] min-h-64 font-tiktok">
+        <div class="py-14 flex items-center justify-center">
             <i class="fas fa-circle-play text-5xl text-neutral-400" />
         </div>
 
