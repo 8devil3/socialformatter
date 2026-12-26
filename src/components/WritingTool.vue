@@ -1,13 +1,13 @@
 <template>
     <!-- text style -->
-    <div class="grid grid-cols-1 gap-2 mt-5 md:grid-cols-none md:auto-cols-auto md:grid-flow-col">
+    <div class="grid grid-cols-1 gap-2 mt-5 lg:grid-cols-3 lg:grid-rows-2">
         <fieldset
             v-for="group in styleGroups"
             :key="group.label"
             class="grid gap-2 p-2 border-2 rounded-xl"
             :class="[group.borderClass, group.gridClass]"
         >
-            <legend class="px-1 text-[13px] font-bold">{{ group.label }}</legend>
+            <legend class="px-1 text-xs font-bold">{{ group.label }}</legend>
 
             <Button
                 v-for="style in group.styles"
@@ -157,7 +157,7 @@ import { computed, ref, watch } from 'vue';
 import { useRoute, onBeforeRouteUpdate } from 'vue-router';
 import { getPageByPath } from '../content/pages.js';
 import { styleGroups } from '../content/styles.js';
-import unicodeMaps from '../unicodeMaps.json';
+import { unicodeMaps, toUnderline, toSmallCaps, toStrikethrough, toDoubleStruck } from '../unicodeMaps.js';
 import Button from './Button.vue';
 import Twitter from './SocialPreviews/Twitter.vue';
 import Facebook from './SocialPreviews/Facebook.vue';
@@ -266,15 +266,28 @@ const normalizeText = (text = '') => Array.from(text).map((character) => {
 }).join('');
 
 const transformText = (text = '', styleKey = null) => {
-    const unicodeMap = unicodeMaps[styleKey];
     const plainText = normalizeText(text);
 
-    if (!unicodeMap) return plainText;
+    if (!styleKey) return plainText;
 
-    return Array.from(plainText).map((character) => {
-        const codePoint = unicodeMap[character];
-        return codePoint ? String.fromCodePoint(parseInt(codePoint, 16)) : character;
-    }).join('');
+    const unicodeMap = unicodeMaps[styleKey];
+
+    if(styleKey === 'underline'){
+        return toUnderline(text);
+    } else if (styleKey === 'smallcaps'){
+        return toSmallCaps(text);
+    } else if (styleKey === 'strikethrough'){
+        return toStrikethrough(text);
+    } else if (styleKey === 'doublestruck'){
+        return toDoubleStruck(text);
+    } else {
+        if (!unicodeMap) return plainText;
+
+        return Array.from(plainText).map((character) => {
+            const codePoint = unicodeMap[character];
+            return codePoint ? String.fromCodePoint(parseInt(codePoint, 16)) : character;
+        }).join('');
+    }
 };
 
 const resultText = computed(() => {
